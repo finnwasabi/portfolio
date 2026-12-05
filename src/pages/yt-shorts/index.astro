@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+
+const channel = "https://www.youtube.com/@FinnHistoricalMysteries";
+---
+
+<Base
+  title="yt-shorts uploader: personal YouTube automation"
+  description="A personal tool that uploads my own YouTube Shorts to my own channel through the YouTube Data API."
+>
+  <article class="mx-auto max-w-3xl px-6 pt-12">
+    <p class="eyebrow">Personal tool</p>
+    <h1 class="mt-4 font-display text-[clamp(2rem,5vw,3rem)] leading-[1.1] font-extrabold tracking-[-0.03em]">
+      yt-shorts uploader
+    </h1>
+
+    <div class="prose mt-10">
+      <p>
+        yt-shorts uploader is a private script that runs on my own computer. It turns short history stories into
+        vertical videos and uploads them to my YouTube channel,{" "}
+        <a href={channel}>Historical Mysteries by Finn</a>, through the YouTube Data API. It is registered on Google
+        Cloud as the OAuth app "yt-shorts-automation".
+      </p>
+      <p>
+        The tool is not offered to the public, has no sign-up, and only ever connects to my own Google account and my
+        own channels.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>How the app handles data: <a href="/yt-shorts/privacy/">privacy policy</a>.</p>
+
+      <h2>Contact</h2>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </article>
+</Base>
