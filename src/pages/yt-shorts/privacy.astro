@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+
+const updated = "6 December 2026";
+---
+
+<Base
+  title="yt-shorts uploader: privacy policy"
+  description="How my personal YouTube upload tool handles data from Google APIs."
+>
+  <article class="mx-auto max-w-3xl px-6 pt-12">
+    <p class="eyebrow">Privacy policy</p>
+    <h1 class="mt-4 font-display text-[clamp(2rem,5vw,3rem)] leading-[1.1] font-extrabold tracking-[-0.03em]">
+      yt-shorts uploader
+    </h1>
+    <p class="mt-4 text-sm text-muted">Last updated {updated}</p>
+
+    <div class="prose mt-10">
+      <h2>What this is</h2>
+      <p>
+        <a href="/yt-shorts/">yt-shorts uploader</a> is a private script that I, {site.name}, run on my own computer to
+        upload videos to my own YouTube channels. It uses the OAuth app "yt-shorts-automation" that I registered on
+        Google Cloud. It is not offered to the public, and the only Google account that signs in to it is mine.
+      </p>
+
+      <h2>Data the app accesses</h2>
+      <ul>
+        <li>
+          <strong>Uploading videos</strong> (scope <code>youtube.upload</code>). The app uploads videos it made itself,
+          with their title, description, tags and publish schedule, to the signed-in channel.
+        </li>
+        <li>
+          <strong>Reading channel information</strong> (scope <code>youtube.readonly</code>). The app reads the name and
+          ID of the signed-in channel, only to check that it is about to upload to the right channel.
+        </li>
+      </ul>
+
+      <h2>How the data is used</h2>
+      <p>
+        Videos go straight from my computer to YouTube. The sign-in token stays on my computer. No data passes through
+        any server of mine, and I do not collect, store, sell or share any data from Google APIs. The app keeps a local
+        record of the YouTube video IDs it uploaded, so it does not upload the same video twice.
+      </p>
+      <p>
+        The use of information received from Google APIs adheres to the{" "}
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements. The app also follows the{" "}
+        <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the{" "}
+        <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+      </p>
+
+      <h2>Removing access and data</h2>
+      <p>
+        Uploaded videos live on the YouTube channel and can be deleted in YouTube Studio at any time. To revoke the app's
+        access, remove "yt-shorts-automation" at{" "}
+        <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
+      </p>
+
+      <h2>Contact</h2>
+      <p>Questions about this page: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </article>
+</Base>
