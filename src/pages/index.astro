@@ -5,10 +5,10 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import WorkCard from "../components/WorkCard.astro";
 import Toolbox from "../components/Toolbox.astro";
-import Marquee from "../components/Marquee.astro";
+import FieldKit from "../components/FieldKit.astro";
 import OpenSource from "../components/OpenSource.astro";
 import Testimonials from "../components/Testimonials.astro";
-import { site, focus, experience, education, homelab, retainer, highlights } from "../data/site";
+import { site, focus, experience, education, homelab, retainer, highlights, projectInquiry } from "../data/site";
 
 const all = (await getCollection("work", ({ data }) => data.published)).sort(
   (a, b) => a.data.order - b.data.order,
@@ -20,7 +20,6 @@ const featured = highlights.map((h) => ({
 }));
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-const inquiry = `mailto:${site.email}?subject=${encodeURIComponent(retainer.inquiry.subject)}&body=${encodeURIComponent(retainer.inquiry.body)}`;
 const personal = all.filter((entry) => entry.data.personal);
 
 // Filters are the stack tags shared by at least two projects, most used first.
@@ -38,9 +37,7 @@ const filters = [...tagCounts]
 <Base>
   <Hero />
 
-  <Marquee
-    items={["Front-end", "Strapi plugins", "Design systems", "Performance", "Accessibility"]}
-  />
+  <FieldKit />
 
   {/* Case studies, short form. Each row restates its full case study. */}
   <section id="case-studies" class="mx-auto max-w-5xl px-6 py-20">
@@ -75,6 +72,8 @@ const filters = [...tagCounts]
             </dl>
             <a
               href={`/work/${entry.id}/`}
+              data-umami-event="featured_case_open"
+              data-umami-event-case={entry.id}
               class="mt-6 inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-brass"
             >
               Read the case study<span class="sr-only">: {entry.data.title}</span>
@@ -97,11 +96,31 @@ const filters = [...tagCounts]
         <span class="text-brass">{retainer.availability}</span>
       </p>
     </div>
-    <p class="reveal mt-6 leading-relaxed text-muted">
-      A set number of hours each month, on a monthly retainer. {retainer.timezone}.
+    <div class="reveal mt-8 rounded-2xl border border-brass/35 bg-surface p-6 sm:p-8">
+      <p class="eyebrow text-brass">One-off project</p>
+      <h3 class="mt-3 font-display text-xl font-bold tracking-tight">Start with one task</h3>
+      <p class="mt-3 max-w-2xl leading-relaxed text-muted">
+        Need a Next.js page finished, a Strapi field built, or an annoying bug fixed? Send me the task
+        and your deadline. We’ll agree on scope and price before I start. No monthly commitment.
+      </p>
+      <a
+        href={projectInquiry}
+        data-umami-event="inquiry_email_click"
+        data-umami-event-placement="one-off"
+        class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brass hover:underline"
+      >
+        Tell me what you need <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <h3 class="reveal mt-14 font-display text-xl font-bold tracking-tight">Monthly support</h3>
+    <p class="reveal mt-4 max-w-2xl leading-relaxed text-muted">
+      Reserve time each month and use it where you need it. One week can be a new feature, the
+      next a CMS fix, a dependency update or a slow page. We pick priorities together as work comes in.
+      {retainer.timezone}.
     </p>
 
-    <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2">
       {
         retainer.plans.map((plan, i) => (
           <li
@@ -149,14 +168,16 @@ const filters = [...tagCounts]
 
     <div class="reveal mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
       <a
-        href={inquiry}
+        href={projectInquiry}
+        data-umami-event="inquiry_email_click"
+        data-umami-event-placement="monthly"
         class="inline-flex items-center gap-2 rounded-full bg-brass px-5 py-2.5 text-sm font-medium text-bg transition hover:bg-brass-bright"
       >
         Start a retainer inquiry
         <span aria-hidden="true">→</span>
       </a>
       <p class="text-sm text-muted">
-        Opens an email to {site.email} asking for your team size, stack and hours per month.
+        Tell me what’s on your backlog and what you’d like to tackle first.
       </p>
     </div>
   </section>
@@ -314,12 +335,13 @@ const filters = [...tagCounts]
 
       <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Get in touch</h2>
       <p class="mt-4 leading-relaxed text-muted">
-        Questions about anything here, or just want to talk shop about front-end work? Write to me. I
-        reply to everything, usually within a day.
+        Tell me what you need help with and when. A couple of sentences is enough to get started.
       </p>
       <div class="mt-7 flex flex-wrap items-center gap-3">
         <a
-          href={`mailto:${site.email}`}
+          href={projectInquiry}
+          data-umami-event="inquiry_email_click"
+          data-umami-event-placement="contact"
           class="inline-flex items-center gap-2 rounded-full bg-brass px-5 py-2.5 text-sm font-medium text-bg transition hover:bg-brass-bright"
         >
           {site.email}

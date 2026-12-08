@@ -1,5 +1,5 @@
 ---
-import { site, skills, retainer, packages } from "../data/site";
+import { site, skills, retainer, packages, projectInquiry } from "../data/site";
 import { npmTotal } from "../data/npm";
 
 // Shown while nothing is hovered.
@@ -22,7 +22,7 @@ const layerProps = (pairs: [string, string][]) =>
        atmosphere, not decoration you should notice. */}
   <div
     id="glow"
-    class="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 rounded-full opacity-60 blur-[90px] transition-transform duration-700 ease-out"
+    class="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 rounded-full opacity-45 blur-[90px] transition-transform duration-700 ease-out"
     style="background: radial-gradient(circle, color-mix(in oklab, var(--brass) 26%, transparent), transparent 68%)"
   >
   </div>
@@ -126,28 +126,30 @@ const layerProps = (pairs: [string, string][]) =>
 
           <div class="rise mt-9 flex flex-wrap items-center gap-3" style="animation-delay: 380ms">
             <a
-              href="#work-with-me"
+              href={projectInquiry}
+              data-umami-event="inquiry_email_click"
+              data-umami-event-placement="hero"
               class="group inline-flex items-center gap-2 rounded-full bg-brass px-5 py-2.5 text-sm font-medium text-bg transition hover:bg-brass-bright"
               data-layer="Button / Primary"
               data-props={layerProps([
                 ["Fill", "Brass"],
                 ["Radius", "Full"],
                 ["Label", "14px"],
-                ["Action", "Scroll to plans"],
+                ["Action", "Open email"],
               ])}
             >
-              Work with me
-              <span class="transition-transform group-hover:translate-y-0.5" aria-hidden="true">↓</span>
+              Tell me what you need
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
             </a>
             <a
-              href="#case-studies"
+              href="#field-kit"
               class="rounded-full border border-border px-5 py-2.5 text-sm font-medium transition hover:border-brass hover:text-brass"
               data-layer="Button / Secondary"
               data-props={layerProps([
                 ["Stroke", "1px border"],
                 ["Radius", "Full"],
                 ["Label", "14px"],
-                ["Action", "Scroll to case studies"],
+                ["Action", "See Strapi Field Kit"],
               ])}
             >
               See the work
