@@ -4,7 +4,7 @@ export const site = {
   name: "Le Nhat Tung",
   role: "Frontend & Strapi plugin developer",
   // The positioning line under the name, and the home page title
-  headline: "Frontend & Strapi plugin developer for monthly retainers",
+  headline: "Freelance Next.js & Strapi support for agencies",
   location: "Ho Chi Minh City, Vietnam",
   url: "https://tungln.is-a.dev",
   // Phone number and date of birth are deliberately left out: a public page is
@@ -17,14 +17,14 @@ export const site = {
   ],
   // Search results cut off around 155 characters; the long intro is for the page itself
   metaDescription:
-    "Frontend and Strapi plugin developer on monthly retainer. React, Next.js and seven open-source Strapi plugins. Ho Chi Minh City, UTC+7.",
+    "Freelance Next.js and Strapi development for agencies. One-off fixes, new features and ongoing support. Based in Vietnam, UTC+7.",
   // Flip `open` to show an "Open to work" badge in the header; `label` is what it says.
-  availability: { open: true, label: "Open to work" },
+  availability: { open: true, label: "Available for freelance" },
   // Drop a PDF in public/ and set its path (e.g. "/le-nhat-tung-cv.pdf") to show a
   // download button in the hero and the contact card. Empty hides both.
   cv: "",
   intro:
-    "I build web interfaces that hold up in production. Four years spent turning Figma files into fast, accessible, maintainable front-ends for booking platforms, e-commerce and enterprise products.",
+    "I help agency teams turn Figma into working pages, make their CMS easier to use, and take care of the fixes and updates that come after launch. Hire me for one task or keep me on for the backlog.",
 };
 
 export const focus = [
@@ -168,11 +168,11 @@ export const retainer = {
   plans: [
     { hours: 20, price: 800 },
     { hours: 40, price: 1500 },
-    { hours: 80, price: 2800 },
   ],
   included: [
-    "Frontend work: React and Next.js, Figma to code, design systems in Storybook, performance and SEO",
-    "Strapi plugin development and CMS integration",
+    "Build new React and Next.js pages, features and reusable components from Figma.",
+    "Fix bugs, improve accessibility and performance, and keep dependencies up to date.",
+    "Build Strapi plugins, improve editor workflows, and connect content or APIs to the site.",
     "A reply within 1 business day",
     "A written progress note every week",
   ],
@@ -182,18 +182,27 @@ export const retainer = {
     "Extra work is billed at the same hourly rate as your plan.",
     "Billed in USD at the start of each month.",
   ],
-  availability: "Open for new retainer clients",
+  availability: "Available for freelance",
   timezone:
     "Based in Ho Chi Minh City (UTC+7), good overlap with Australia and Europe mornings",
   inquiry: {
-    subject: "Retainer inquiry",
-    body: "Hi Tung,\n\nTeam size:\nStack:\nHours per month (20, 40 or 80):\n\nWhat we are working on:\n",
+    subject: "Freelance project inquiry",
+    body: "Hi Tung,\n\nWhat we need help with:\nWhen we need it:\n",
   },
 };
 
-// The three case studies summarised on the home page. Every line here restates
+export const projectInquiry = `mailto:${site.email}?subject=${encodeURIComponent(retainer.inquiry.subject)}&body=${encodeURIComponent(retainer.inquiry.body)}`;
+
+// The case studies summarised on the home page. Every line here restates
 // something the full case study already says; no new claims, no new numbers.
 export const highlights = [
+  {
+    slug: "brokerage-landing-page",
+    context: "Bilingual website for a listed brokerage",
+    problem: "The communications team needed to publish and update pages in two languages without asking a developer for every change.",
+    did: "Built the Next.js frontend around reusable page sections managed in Strapi.",
+    result: "Editors can assemble pages from CMS sections and manage the English and Vietnamese versions themselves.",
+  },
   {
     slug: "emerging-vietnam",
     context: "International investment conference",
@@ -202,15 +211,6 @@ export const highlights = [
     did: "Built the registration journeys, accounts, agenda and scannable tickets, then rebuilt the meeting-matching engine on direct SQL with batched writes after the first version exhausted the database connection pool. The platform runs on five of my own Strapi plugins.",
     result:
       "Slot assignment that used to block the public site now finishes in one pass. The organisers run registration, matching and check-in from the admin panel without a developer on standby.",
-  },
-  {
-    slug: "multibank-info",
-    context: "Banking dashboard, Netherlands",
-    problem:
-      "Someone with accounts at five banks has five logins and no single view of what they own.",
-    did: "Built the React and TypeScript dashboard: live charts, linking several bank accounts, balances, investment plans and transaction history, consolidated or per account. Typed end to end, because every number on that screen is someone's money.",
-    result:
-      "No headline metric. The dashboard became the piece all six people on the team built against, sharing one set of types.",
   },
   {
     slug: "bookese",
